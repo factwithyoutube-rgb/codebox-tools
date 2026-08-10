@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CodeBox Tools - Free gaming and creator tools">
+<title>CodeBox Tools</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6f8;color:#111827}
+header{background:#111827;color:#fff;text-align:center;padding:28px 15px}
+header h1{margin:0;font-size:32px}
+header p{margin:8px 0 0;color:#d1d5db}
+nav{background:#fff;padding:12px;text-align:center;position:sticky;top:0;box-shadow:0 2px 8px #0001}
+nav a{margin:0 8px;text-decoration:none;color:#2563eb;font-weight:bold}
+.container{max-width:900px;margin:auto;padding:20px}
+.hero{text-align:center;padding:25px 10px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 4px 15px #0001}
+.card h3{margin-top:0}
+button{border:0;border-radius:10px;background:#2563eb;color:white;padding:11px 16px;font-size:16px;cursor:pointer}
+button:active{transform:scale(.97)}
+input{width:100%;padding:13px;border:1px solid #d1d5db;border-radius:10px;font-size:16px;margin:7px 0}
+.result{margin-top:12px;font-weight:bold;min-height:24px}
+section{scroll-margin-top:65px;margin-bottom:25px}
+footer{text-align:center;padding:30px;background:#111827;color:#d1d5db;margin-top:30px}
+.small{color:#6b7280;font-size:14px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🚀 CodeBox Tools</h1>
+  <p>Free Gaming & Creator Tools</p>
+</header>
+
+<nav>
+  <a href="#tools">Tools</a>
+  <a href="#gaming">Gaming</a>
+  <a href="#youtube">YouTube</a>
+</nav>
+
+<div class="container">
+  <div class="hero">
+    <h2>Useful tools, all in one place</h2>
+    <p>Simple and free tools for gamers, students and creators.</p>
+  </div>
+
+  <section id="tools">
+    <h2>🛠️ Popular Tools</h2>
+    <div class="tools">
+      <div class="card">
+        <h3>🧮 Percentage Calculator</h3>
+        <input id="num" type="number" placeholder="Enter number">
+        <input id="percent" type="number" placeholder="Enter percentage">
+        <button onclick="percentage()">Calculate</button>
+        <div id="percentResult" class="result"></div>
+      </div>
+
+      <div class="card">
+        <h3>🎂 Age Calculator</h3>
+        <input id="dob" type="date">
+        <button onclick="age()">Calculate Age</button>
+        <div id="ageResult" class="result"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gaming">
+    <h2>🎮 Gaming Tools</h2>
+    <div class="tools">
+      <div class="card">
+        <h3>🔥 Gaming Name Generator</h3>
+        <button onclick="gamingName()">Generate Name</button>
+        <div id="nameResult" class="result"></div>
+        <p class="small">Generate a new gaming name with one tap.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="youtube">
+    <h2>▶️ YouTube Tools</h2>
+    <div class="tools">
+      <div class="card">
+        <h3>📹 Title Ideas</h3>
+        <input id="topic" type="text" placeholder="Example: Free Fire rank push">
+        <button onclick="titleIdeas()">Generate Titles</button>
+        <div id="titleResult" class="result"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <p>© 2026 CodeBox Tools</p>
+  <p class="small">Built with HTML, CSS & JavaScript</p>
+</footer>
+
+<script>
+function percentage(){
+  const n=parseFloat(document.getElementById("num").value);
+  const p=parseFloat(document.getElementById("percent").value);
+  const r=document.getElementById("percentResult");
+  if(isNaN(n)||isNaN(p)){r.textContent="Please enter both numbers.";return}
+  r.textContent=p+"% of "+n+" = "+(n*p/100);
+}
+
+function age(){
+  const value=document.getElementById("dob").value;
+  const r=document.getElementById("ageResult");
+  if(!value){r.textContent="Please select your date of birth.";return}
+  const dob=new Date(value);
+  const today=new Date();
+  let years=today.getFullYear()-dob.getFullYear();
+  const m=today.getMonth()-dob.getMonth();
+  if(m<0||(m===0&&today.getDate()<dob.getDate())) years--;
+  r.textContent="Your age is "+years+" years.";
+}
+
+function gamingName(){
+  const a=["Shadow","亗Dark","Pro","Ghost","Legend","Toxic","Silent","Royal","Crazy","Nova"];
+  const b=["King","OP","YT","X","Rush","Hunter","Gamer","Boy","Army","Zone"];
+  const name=a[Math.floor(Math.random()*a.length)]+" "+b[Math.floor(Math.random()*b.length)];
+  document.getElementById("nameResult").textContent=name;
+}
+
+function titleIdeas(){
+  const topic=document.getElementById("topic").value.trim();
+  const r=document.getElementById("titleResult");
+  if(!topic){r.textContent="Please enter a topic.";return}
+  r.innerHTML=
+    "🔥 "+topic+" — Best Moments!<br><br>"+
+    "😱 "+topic+" — You Won't Believe This!<br><br>"+
+    "🏆 "+topic+" — Full Gameplay & Tips!";
+}
+</script>
+
+</body>
+</html>
